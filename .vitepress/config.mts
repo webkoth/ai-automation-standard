@@ -1,10 +1,12 @@
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
 // Сайт собирается из тех же markdown-файлов, что лежат в репозитории:
-// канонический дом — репозиторий, сайт — его отрендеренная витрина.
+// канонический дом это репозиторий, сайт его отрендеренная витрина.
 // README каждого каталога становится index-страницей раздела (rewrites),
 // схема, PDF и YAML-шаблон копируются в public скриптом docs:assets.
-export default defineConfig({
+// Диаграммы в спеке записаны mermaid-фенсами: их рендерит и GitHub, и сайт.
+export default withMermaid(defineConfig({
   lang: 'ru-RU',
   title: 'AIAS',
   description:
@@ -126,4 +128,8 @@ export default defineConfig({
       copyright: '© 2026 Минас Саркисян · webkoth.com/standard',
     },
   },
-})
+
+  mermaid: {
+    theme: 'neutral',
+  },
+}))
