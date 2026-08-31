@@ -1,0 +1,319 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Вердикт: кому отдать шаг",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "security": {
+          "label": "Ворота"
+        },
+        "backend": {
+          "label": "Вопрос-взвешивание"
+        },
+        "cloud": {
+          "label": "Агент, автономия"
+        },
+        "database": {
+          "label": "Программа"
+        },
+        "frontend": {
+          "label": "Человек"
+        },
+        "external": {
+          "label": "Не автоматизировать"
+        },
+        "messagebus": {
+          "label": "Разбить на цепочку"
+        }
+      }
+    },
+    "views": [
+      {
+        "id": "gates",
+        "label": "Ворота",
+        "focus": [
+          "gate",
+          "stop"
+        ],
+        "note": "Нет эталона или данных — разбор прекращается, задача остаётся у человека."
+      },
+      {
+        "id": "weighing",
+        "label": "Взвешивание",
+        "focus": [
+          "q01",
+          "q3",
+          "q4",
+          "q7",
+          "f0",
+          "code",
+          "expert",
+          "split"
+        ],
+        "note": "Правило решает: записывается — программа; свободный вход — конвейер; нет — дальше."
+      },
+      {
+        "id": "consequences",
+        "label": "Последствия и автономия",
+        "focus": [
+          "q7",
+          "q56",
+          "agent"
+        ],
+        "note": "Для выбранной формы — цена ошибки и автономия по стадиям A0–A5."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "gates",
+      "label": "Ворота"
+    },
+    {
+      "id": "weigh",
+      "label": "Взвешивание и последствия"
+    },
+    {
+      "id": "verdict",
+      "label": "Вердикт: механизм"
+    }
+  ],
+  "mainPath": [
+    "gate",
+    "q01",
+    "q3",
+    "q4",
+    "q7",
+    "q56",
+    "agent"
+  ],
+  "nodes": [
+    {
+      "id": "gate",
+      "lane": "gates",
+      "col": 0,
+      "type": "security",
+      "label": "Эталон и данные есть?",
+      "sublabel": "пример результата; API или база",
+      "tag": "В2 · В8",
+      "width": 168
+    },
+    {
+      "id": "q01",
+      "lane": "weigh",
+      "col": 1,
+      "type": "backend",
+      "label": "Нужен, часто, дорого?",
+      "sublabel": "чаще раза в неделю",
+      "tag": "В0–В1",
+      "width": 160
+    },
+    {
+      "id": "q3",
+      "lane": "weigh",
+      "col": 2,
+      "type": "backend",
+      "label": "Правило записывается?",
+      "sublabel": "таблица решений",
+      "tag": "В3",
+      "width": 160
+    },
+    {
+      "id": "q4",
+      "lane": "weigh",
+      "col": 3,
+      "type": "backend",
+      "label": "Проверить дёшево?",
+      "sublabel": "авто или 10 секунд",
+      "tag": "В4",
+      "width": 136
+    },
+    {
+      "id": "q7",
+      "lane": "weigh",
+      "col": 4,
+      "type": "backend",
+      "label": "Один прогон?",
+      "sublabel": "10 шагов, без человека",
+      "tag": "В7",
+      "width": 136
+    },
+    {
+      "id": "q56",
+      "lane": "weigh",
+      "col": 5,
+      "type": "cloud",
+      "label": "Цена ошибки, автономия",
+      "sublabel": "write → A2, read → A5",
+      "tag": "В5–В6",
+      "width": 168
+    },
+    {
+      "id": "stop",
+      "lane": "verdict",
+      "col": 0,
+      "type": "frontend",
+      "label": "Стоп: у человека",
+      "sublabel": "сначала эталон и данные",
+      "tag": "F1",
+      "width": 128
+    },
+    {
+      "id": "f0",
+      "lane": "verdict",
+      "col": 1,
+      "type": "external",
+      "label": "Не трогать",
+      "sublabel": "убрать или оставить",
+      "tag": "F0",
+      "width": 120
+    },
+    {
+      "id": "code",
+      "lane": "verdict",
+      "col": 2,
+      "type": "database",
+      "label": "Программа",
+      "sublabel": "F3, с ИИ-шагом — F4",
+      "tag": "F3 · F4",
+      "width": 120
+    },
+    {
+      "id": "expert",
+      "lane": "verdict",
+      "col": 3,
+      "type": "frontend",
+      "label": "Эксперт + помощник",
+      "sublabel": "ИИ помогает, не заменяет",
+      "tag": "F1 · F2",
+      "width": 140
+    },
+    {
+      "id": "split",
+      "lane": "verdict",
+      "col": 4,
+      "type": "messagebus",
+      "label": "Разбить",
+      "sublabel": "цепочка с контролем",
+      "tag": "split",
+      "width": 120
+    },
+    {
+      "id": "agent",
+      "lane": "verdict",
+      "col": 5,
+      "type": "cloud",
+      "label": "Агент",
+      "sublabel": "готовит, не исполняет",
+      "tag": "F5",
+      "width": 120
+    }
+  ],
+  "edges": [
+    {
+      "from": "gate",
+      "to": "q01",
+      "label": "да",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gate",
+      "to": "stop",
+      "label": "нет",
+      "role": "branch",
+      "variant": "security"
+    },
+    {
+      "from": "q01",
+      "to": "q3",
+      "label": "да",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "q01",
+      "to": "f0",
+      "label": "нет",
+      "role": "branch"
+    },
+    {
+      "from": "q3",
+      "to": "q4",
+      "label": "нет: суждение",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "q3",
+      "to": "code",
+      "label": "да",
+      "role": "branch"
+    },
+    {
+      "from": "q4",
+      "to": "q7",
+      "label": "да",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "q4",
+      "to": "expert",
+      "label": "только эксперт",
+      "role": "branch"
+    },
+    {
+      "from": "q7",
+      "to": "q56",
+      "label": "да",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "q7",
+      "to": "split",
+      "label": "нет",
+      "role": "branch"
+    },
+    {
+      "from": "q56",
+      "to": "agent",
+      "label": "автономия по стадиям",
+      "role": "main",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Ворота",
+      "items": [
+        "Нет эталона — нечем проверить; нет данных — агент поверх хаоса",
+        "Любое «нет» прекращает разбор: задача остаётся у человека",
+        "Персданные и необратимое без человека — тоже ворота"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Правило решает",
+      "items": [
+        "Записывается полностью — программа, без ИИ в рантайме",
+        "Записывается, но вход свободный — конвейер с ИИ-шагом",
+        "Не записывается — сначала записать управление, потом выбирать механизм"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Последствия и автономия",
+      "items": [
+        "Агент думает, код исполняет, человек утверждает необратимое",
+        "Старт: сбор A5, анализ A5, решение A1, действие A2",
+        "Выше — по правилу трёх: n = 3 / допустимая ошибка"
+      ]
+    }
+  ]
+}
