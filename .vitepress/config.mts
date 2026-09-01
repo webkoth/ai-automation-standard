@@ -65,6 +65,7 @@ export default withMermaid(defineConfig({
         text: 'Гид владельца',
         items: [
           { text: 'Лестница стадий (10 минут)', link: '/guide/lestnica-stadiy' },
+          { text: 'Лестница: кейс одной компании', link: '/guide/lestnica-keys' },
           { text: 'Гид v1.2 (40 минут)', link: '/guide/gid-vladelca-v1.2' },
         ],
       },
