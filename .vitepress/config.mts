@@ -63,7 +63,10 @@ export default withMermaid(defineConfig({
       },
       {
         text: 'Гид владельца',
-        items: [{ text: 'Гид v1.2 (40 минут)', link: '/guide/gid-vladelca-v1.2' }],
+        items: [
+          { text: 'Лестница стадий (10 минут)', link: '/guide/lestnica-stadiy' },
+          { text: 'Гид v1.2 (40 минут)', link: '/guide/gid-vladelca-v1.2' },
+        ],
       },
       {
         text: 'Библиотека процессов',
@@ -101,6 +104,7 @@ export default withMermaid(defineConfig({
         items: [
           { text: 'Вердикт за 30 минут', link: '/playbooks/verdikt-za-30-minut' },
           { text: 'Скилл /task-verdict', link: '/tools/skill-task-verdict/SKILL' },
+          { text: 'Скилл /infra-audit', link: '/tools/skill-infra-audit/SKILL' },
         ],
       },
       {
