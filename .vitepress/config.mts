@@ -15,7 +15,8 @@ export default withMermaid(defineConfig({
   lastUpdated: true,
 
   // internal/ не в git, но существует локально — в сборку попадать не должен.
-  srcExclude: ['internal/**', 'node_modules/**'],
+  // archive/ хранит заменённые версии страниц: в git есть, на сайте не нужны.
+  srcExclude: ['internal/**', 'aias-audits/**', 'archive/**', 'node_modules/**'],
 
   rewrites: {
     'README.md': 'index.md',
@@ -30,7 +31,7 @@ export default withMermaid(defineConfig({
 
   // Ссылки на файлы-ассеты (не страницы): интерактивная схема, PDF гида,
   // YAML-шаблон карточки. Они отдаются из public как есть.
-  ignoreDeadLinks: [/\.(ya?ml|pdf)$/, /verdikt-komu-otdat-shag/, /verdikt\.workflow\.json$/],
+  ignoreDeadLinks: [/\.(ya?ml|pdf)$/, /metodologiya\.html$/, /verdikt-komu-otdat-shag/, /verdikt\.workflow\.json$/],
 
   themeConfig: {
     nav: [
@@ -64,6 +65,7 @@ export default withMermaid(defineConfig({
       {
         text: 'Гид владельца',
         items: [
+          { text: 'ИИ на маркетплейсах (5 минут)', link: '/guide/metodologiya.html' },
           { text: 'Лестница стадий (10 минут)', link: '/guide/lestnica-stadiy' },
           { text: 'Лестница: кейс одной компании', link: '/guide/lestnica-keys' },
           { text: 'Гид v1.2 (40 минут)', link: '/guide/gid-vladelca-v1.2' },

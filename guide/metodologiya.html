@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Простое объяснение для владельцев и селлеров: что значит внедрить ИИ, где на маркетплейсах он нужен, а где хватит обычной программы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>ИИ на маркетплейсах · AIAS</title>
+<style>
+/* Палитра и приёмы finstock (apps/web/src/app/globals.css, 01.10.2026):
+   холст #ECF0F1, текст #1E2939, один фирменный акцент циан #0092B8,
+   белые карточки с тонкой рамкой и мягкой тенью, заголовки 600, пилюли.
+   Программа берёт фирменный циан; человек и ИИ получают свои цвета,
+   потому что страница различает исполнителей цветом. */
+:root{
+  color-scheme:light;
+  --bg:#ecf0f1;--surface:#ffffff;--sunken:#e9eeef;--ink:#1e2939;--muted:#6a7282;--line:#e3e8e9;
+  --primary:#0092b8;--primary-fg:#ffffff;
+  --prog:#0092b8;--prog-bg:#ddf3f8;--prog-ink:#0b6e8a;
+  --human:#b45309;--human-bg:#fdf1de;
+  --ai:#5b5bd6;--ai-bg:#ecebfd;
+  --none:#6a7282;--none-bg:#e9eeef;
+  --shadow:0 0 0 1px var(--line),0 1px 2px 0 rgba(16,32,48,.06),0 8px 24px 0 rgba(16,32,48,.06);
+  --radius:14px;--radius-sm:10px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#12181f;--surface:#1e2939;--sunken:#0e141b;--ink:#ecf0f1;--muted:#9aa3b2;--line:#2c3a48;
+    --primary:#00b8db;--primary-fg:#1e2939;
+    --prog:#00b8db;--prog-bg:#163844;--prog-ink:#ddf3f8;
+    --human:#f2b45a;--human-bg:#3b2c17;
+    --ai:#a3a3f5;--ai-bg:#2a2b4d;
+    --none:#9aa3b2;--none-bg:#243140;
+    --shadow:0 0 0 1px var(--line),0 1px 3px 0 rgba(0,0,0,.3),0 1px 2px -1px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#12181f;--surface:#1e2939;--sunken:#0e141b;--ink:#ecf0f1;--muted:#9aa3b2;--line:#2c3a48;
+  --primary:#00b8db;--primary-fg:#1e2939;
+  --prog:#00b8db;--prog-bg:#163844;--prog-ink:#ddf3f8;
+  --human:#f2b45a;--human-bg:#3b2c17;
+  --ai:#a3a3f5;--ai-bg:#2a2b4d;
+  --none:#9aa3b2;--none-bg:#243140;
+  --shadow:0 0 0 1px var(--line),0 1px 3px 0 rgba(0,0,0,.3),0 1px 2px -1px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--primary)}
+h1,h2,h3{font-weight:600}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* шапка */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:14px;color:var(--muted)}
+.top a{color:var(--muted);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink)!important;font-weight:600}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--primary);color:var(--primary-fg);display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:-.3px}
+.brand span{color:var(--muted);font-weight:400}
+header.hero{padding:30px 0 6px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--prog-ink);background:var(--prog-bg);border-radius:999px;padding:3px 12px;margin:0 0 14px}
+h1{font-size:clamp(30px,5.2vw,44px);line-height:1.12;letter-spacing:-.9px;margin:0 0 16px}
+.lead{font-size:clamp(18px,2.3vw,21px);line-height:1.55;margin:0;max-width:760px;color:var(--ink)}
+section{padding:36px 0 4px}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;letter-spacing:-.5px;margin:0 0 14px}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+/* исполнители */
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 12px}
+.who{padding:20px}
+.who h3{margin:12px 0 2px;font-size:19px}
+.who .role{color:var(--c);font-weight:600;font-size:14.5px;margin:0 0 8px}
+.who p{font-size:15px;margin:0}
+.who.h{--c:var(--human)}.who.p{--c:var(--prog)}.who.a{--c:var(--ai)}
+.nobody{display:flex;gap:12px;align-items:baseline;background:var(--sunken);border-radius:var(--radius);padding:12px 16px;font-size:15px}
+.nobody b{white-space:nowrap}
+
+/* почему */
+.example{padding:18px 20px;margin:16px 0}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:var(--prog-bg);color:var(--prog-ink);margin:0 0 8px}
+.test{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:16px 0}
+.test div{border-radius:var(--radius);padding:16px 18px;font-size:15px}
+.test .p{background:var(--prog-bg)}.test .a{background:var(--ai-bg)}
+.test b{display:block;font-size:15.5px;font-weight:600;margin-bottom:4px}
+.aside{background:var(--sunken);border-radius:var(--radius);padding:16px 18px;font-size:15px}
+.aside p:last-child{margin:0}
+
+/* связки */
+.links{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.links li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;padding:16px 18px}
+.chain{white-space:nowrap}
+.links h3{margin:0 0 2px;font-size:16px}
+.links p{margin:0;font-size:15px;color:var(--muted)}
+
+/* карта */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.need{background:var(--ai);color:#fff}
+.pill.maybe{background:var(--ai-bg);color:var(--ai)}
+.pill.no{background:var(--prog-bg);color:var(--prog-ink)}
+.pill.cut{background:var(--none-bg);color:var(--none)}
+:root[data-theme="dark"] .pill.need{color:#1e2939}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.need{color:#1e2939}}
+table.map{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:15px}
+.map th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;padding:10px 14px;background:var(--sunken);border-bottom:1px solid var(--line)}
+.map td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.map tr:last-child td{border-bottom:0}
+.map td:first-child{font-weight:600;width:24%}
+.map td.c{white-space:nowrap;width:15%}
+.map td.v{width:13%}
+.map .ours{display:block;margin-top:5px;font-size:13.5px;color:var(--muted)}
+.map .ours::before{content:"Так у нас: ";font-weight:600;color:var(--ink)}
+.map .ours.client::before{content:"Собираем для клиента: "}
+.sum{font-size:18px;line-height:1.5;margin:18px 0 0;font-weight:600}
+
+/* правила */
+.rules{counter-reset:r;list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.rules li{counter-increment:r;position:relative;padding:16px 18px 16px 60px}
+.rules li::before{content:counter(r);position:absolute;left:18px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--primary-fg);font-weight:600;display:grid;place-items:center;font-size:14px}
+.rules b{display:block;font-size:16px;font-weight:600}
+.rules span{font-size:15px;color:var(--muted)}
+
+/* проверка и предложение */
+#check .row{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:16px 0 0}
+.check{padding:20px 22px}
+.check ol{margin:0;padding-left:22px}
+.check li{margin:0 0 8px}
+.check li:last-child{margin:0}
+.cta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:20px 22px;border-radius:var(--radius);background:var(--prog-bg)}
+.cta b{font-size:18px;line-height:1.35;color:var(--ink)}
+.btn{display:inline-block;background:var(--primary);color:var(--primary-fg);text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:var(--radius-sm);filter:drop-shadow(0 2px 2px rgba(0,0,0,.1)) drop-shadow(0 4px 6px rgba(0,0,0,.06))}
+.btn:hover{filter:none}
+footer{padding:34px 0 40px;font-size:13.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+footer .dot{display:none}
+
+/* значки исполнителей */
+.i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;vertical-align:middle;background:var(--ib);color:var(--ic)}
+.i svg{width:62%;height:62%;fill:currentColor}
+.i.h{--ib:var(--human-bg);--ic:var(--human)}
+.i.p{--ib:var(--prog-bg);--ic:var(--prog)}
+.i.a{--ib:var(--ai-bg);--ic:var(--ai)}
+.i.x{--ib:var(--none-bg);--ic:var(--none)}
+.i+.i{margin-left:3px}
+.who .ic .i{width:44px;height:44px}
+.chain small,.map td.c small{font-size:14px;color:var(--muted);margin:0 4px;vertical-align:middle}
+.nobody b .i{width:22px;height:22px;margin-right:4px;vertical-align:-6px}
+.test b .i{width:24px;height:24px;margin-right:6px;vertical-align:-7px}
+
+@media screen and (max-width:760px){
+  body{font-size:15.5px}
+  .cast,.test,#check .row{grid-template-columns:1fr}
+  .links li{grid-template-columns:1fr;gap:8px}
+  .map thead{display:none}
+  .map,.map tbody,.map tr,.map td{display:block;width:auto!important}
+  .map tr{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .map tr:last-child{border-bottom:0}
+  .map td{padding:3px 0;border:0}
+  .nobody{flex-direction:column;gap:2px}
+}
+
+/* Печать: два листа А4. Первый: исполнители, «почему», связки.
+   Второй: карта, правила, проверка. */
+@page{size:A4;margin:10mm 11mm}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:9.3pt;line-height:1.34;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  a{text-decoration:none}
+  .top{padding:0 0 6px}
+  .brand .mark{width:20px;height:20px;font-size:9px;border-radius:6px}
+  header.hero{padding:2px 0 0}
+  .eyebrow{font-size:8pt;padding:1px 9px;margin-bottom:6px}
+  h1{font-size:19pt;margin-bottom:5px}
+  .lead{font-size:10.8pt}
+  section{padding-top:9px}
+  h2{font-size:13.5pt;margin-bottom:6px}
+  p{margin-bottom:6px}
+  .card{box-shadow:0 0 0 1px var(--line)}
+  .cast{gap:8px;margin:6px 0}
+  .who{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;align-content:start;padding:8px 10px}
+  .who .ic .i{width:26px;height:26px}
+  .who h3{margin:0;font-size:11.5pt}
+  .who .role{grid-column:1 / -1;margin:3px 0 2px;font-size:9pt}
+  .who p:not(.role){grid-column:1 / -1}
+  .who p,.nobody,.test div,.aside,.links p,.rules span,.example p{font-size:8.7pt}
+  .nobody,.example,.test div,.aside{padding:7px 11px}
+  .example,.test,.aside{margin:6px 0}
+  .example p,.aside p{margin-bottom:3px}
+  .badge{font-size:7pt;padding:0 7px;margin-bottom:3px}
+  .test b{font-size:9.4pt}
+  .i{width:18px;height:18px}
+  .i+.i{margin-left:2px}
+  .test b .i,.nobody b .i{width:17px;height:17px;vertical-align:-4px}
+  .chain small,.map td.c small{font-size:8pt;margin:0 1px}
+  .links{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+  .links li{grid-template-columns:1fr;row-gap:3px;align-content:start;padding:7px 8px}
+  .links li h3{font-size:9pt;line-height:1.2}
+  .links li p{font-size:8.1pt;line-height:1.3}
+  #map{break-before:page;padding-top:0}
+  .legend{margin-bottom:6px}
+  .pill{font-size:7.8pt;padding:0 7px}
+  table.map{font-size:8.8pt}
+  .map th{padding:4px 8px;font-size:7pt}
+  .map td{padding:2.5px 7px}
+  .map td:first-child{width:23%}
+  .map .ours{font-size:7.9pt;margin-top:1px}
+  .sum{font-size:10pt;margin-top:6px}
+  .rules{gap:4px;margin-top:6px}
+  .rules li{padding:5px 9px 5px 36px}
+  .rules li::before{width:19px;height:19px;top:5px;left:9px;font-size:8.5pt}
+  .rules b{display:inline;font-size:9.4pt}
+  .rules span{display:inline;margin-left:4px}
+  #check{break-inside:avoid}
+  #check .row{gap:10px;margin-top:6px}
+  .check{padding:9px 13px;font-size:9.4pt}
+  .check li{margin-bottom:3px}
+  .cta{padding:9px 13px;gap:6px}
+  .cta b{font-size:10.5pt}
+  .btn{font-size:9pt;padding:3px 11px;filter:none}
+  .who,.example,.test,.aside,.links li,.map tr,.rules li,.check,.cta{break-inside:avoid}
+  footer{padding:8px 0 0;font-size:8pt}
+  footer br{display:none}
+  footer .dot{display:inline}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-h" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2"/><path d="M3.8 21.5c.4-5 3.9-7.6 8.2-7.6s7.8 2.6 8.2 7.6z"/></symbol>
+  <symbol id="i-p" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 1.8h10a3 3 0 0 1 3 3v14.4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4.8a3 3 0 0 1 3-3zM7.3 4.6v4h9.4v-4z"/><circle cx="8.6" cy="12.4" r="1.35" fill="var(--bg)"/><circle cx="12" cy="12.4" r="1.35" fill="var(--bg)"/><circle cx="15.4" cy="12.4" r="1.35" fill="var(--bg)"/><circle cx="8.6" cy="16.6" r="1.35" fill="var(--bg)"/><circle cx="12" cy="16.6" r="1.35" fill="var(--bg)"/><circle cx="15.4" cy="16.6" r="1.35" fill="var(--bg)"/></symbol>
+  <symbol id="i-a" viewBox="0 0 24 24"><path d="M10 3.2l1.9 5.4 5.4 1.9-5.4 1.9L10 17.8l-1.9-5.4-5.4-1.9 5.4-1.9z"/><path d="M18 13.6l.95 2.65 2.65.95-2.65.95L18 20.8l-.95-2.65-2.65-.95 2.65-.95z"/><path d="M17.5 2.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+<div class="wrap">
+
+<div class="top">
+  <a class="brand" href="https://webkoth.github.io/ai-automation-standard/"><span class="mark">AI</span>AIAS <span>· Стандарт автоматизации задач</span></a>
+  <a href="https://webkoth.com">webkoth.com</a>
+</div>
+
+<header class="hero">
+  <p class="eyebrow">Для владельцев бизнеса и селлеров · читается за 5 минут</p>
+  <h1>ИИ в магазине на маркетплейсах: где он нужен, а где нет</h1>
+  <p class="lead">Внедрить ИИ не значит «отдать всё нейросети». Это значит разобрать работу на шаги и каждому шагу выбрать исполнителя: человека, программу или ИИ. Или убрать шаг совсем.</p>
+</header>
+
+<section id="cast">
+  <h2>Три исполнителя</h2>
+  <div class="cast">
+    <div class="card who h">
+      <div class="ic" aria-hidden="true"><span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span></div>
+      <h3>Человек</h3>
+      <p class="role">Решает и отвечает</p>
+      <p>Там, где нужны опыт, чутьё и ответственность: закупка, выбор ниши, спор с покупателем.</p>
+    </div>
+    <div class="card who p">
+      <div class="ic" aria-hidden="true"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></div>
+      <h3>Программа</h3>
+      <p class="role">Работает как калькулятор</p>
+      <p>Одни и те же данные всегда дают один и тот же ответ. Сегодня, завтра и в стотысячный раз. Почти бесплатно.</p>
+    </div>
+    <div class="card who a">
+      <div class="ic" aria-hidden="true"><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span></div>
+      <h3>ИИ</h3>
+      <p class="role">Работает как сотрудник</p>
+      <p>Понимает смысл: текст, фото, новый вопрос. Но на тот же вопрос может ответить чуть иначе, иногда уверенно ошибается и стоит денег каждый раз.</p>
+    </div>
+  </div>
+  <div class="nobody"><b><span class="i x" role="img" aria-label="никто"><svg aria-hidden="true"><use href="#i-x"/></svg></span> Никто.</b> <span>Иногда лучший исполнитель никто. Отчёт, который никто не читает, проще перестать делать, чем автоматизировать.</span></div>
+</section>
+
+<section id="why">
+  <h2>Почему цены считает программа, а не ИИ</h2>
+  <div class="card example">
+    <span class="badge">Пример</span>
+    <p>Нужно посчитать цену с учётом комиссии, логистики и СПП для 500 товаров. Программа посчитает её одинаково сегодня и через год. ИИ посчитает правильно почти всегда.</p>
+    <p style="margin:0">Но «почти» на 500 товарах означает несколько позиций, которые продаются в минус на каждом заказе. И узнаете вы об этом из отчёта о выплатах.</p>
+  </div>
+  <p>Простой тест, который отвечает на вопрос «программа или ИИ»:</p>
+  <div class="test">
+    <div class="p"><b><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> Правило можно записать таблицей?</b>«Если категория такая, комиссия такая». Значит, это работа программы.</div>
+    <div class="a"><b><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> Нужно понять смысл?</b>Что имел в виду покупатель, удачное ли фото, что ответить на новый вопрос. Значит, нужен ИИ.</div>
+  </div>
+  <div class="aside">
+    <p><b>Программу сегодня часто пишет ИИ.</b> Синхронизацию остатков можно собрать за дни, а не за месяцы. Но потом она работает без ИИ внутри: одинаково и бесплатно.</p>
+    <p>Поэтому «нам сделали приложение с помощью ИИ» и «у нас ИИ отвечает на отзывы» означают разное. В первом случае работает программа, во втором ИИ.</p>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Связки: как исполнители работают вместе</h2>
+  <p>Почти любая задача селлера состоит из нескольких шагов, и у шагов разные исполнители. ИИ обычно делает одно звено цепочки, а не всю цепочку.</p>
+  <ul class="links">
+    <li class="card"><div class="chain"><span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span> <small>+</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span></div><div><h3>Помощник</h3><p>Человек делает работу, ИИ подсказывает и ускоряет. Разобрать нишу, написать письмо поставщику, прикинуть план поставки.</p></div></li>
+    <li class="card"><div class="chain"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> <small>→</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></div><div><h3>Программа с ИИ-шагом</h3><p>Программа ведёт процесс, ИИ делает один шаг, где нужен смысл. Счёт поставщика пришёл письмом: ИИ читает документ, программа проверяет реквизиты и дубли и заносит в учёт.</p></div></li>
+    <li class="card"><div class="chain"><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span> <small>→</small> <span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></div><div><h3>Черновик, утверждение, отправка</h3><p>ИИ пишет ответ на отзыв, человек утверждает, программа публикует.</p></div></li>
+    <li class="card"><div class="chain"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> <small>→</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span></div><div><h3>Посчитали и объяснили</h3><p>Программа считает маржу, ИИ объясняет, почему она упала. Цифры ИИ читает, но не вычисляет.</p></div></li>
+    <li class="card"><div class="chain"><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>⇄</small> <span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></div><div><h3>Агент</h3><p>ИИ сам решает, какие программы запустить, чтобы ответить на вопрос. «Что скоро закончится на складах?» Агент выбирает нужные отчёты, а считают программы.</p></div></li>
+  </ul>
+</section>
+
+<section id="map">
+  <h2>Карта: где у селлера нужен ИИ</h2>
+  <div class="legend">
+    <span class="pill need">ИИ нужен</span>
+    <span class="pill maybe">ИИ помогает</span>
+    <span class="pill no">Хватит программы</span>
+    <span class="pill cut">Убрать</span>
+  </div>
+  <table class="map card">
+    <thead><tr><th>Задача</th><th>Кто делает</th><th>Как это устроено</th><th>ИИ</th></tr></thead>
+    <tbody>
+      <tr><td>Выбрать товар и нишу</td><td class="c"><span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span> <small>+</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span></td><td>ИИ собирает спрос и конкурентов, решает человек</td><td class="v"><span class="pill maybe">Помогает</span></td></tr>
+      <tr><td>Закупка и переговоры с поставщиком</td><td class="c"><span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span></td><td>Опыт, отношения и ответственность за деньги</td><td class="v"><span class="pill no">Не нужен</span></td></tr>
+      <tr><td>Характеристики карточки</td><td class="c"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></td><td>Заполняются из каталога по правилам площадки</td><td class="v"><span class="pill no">Не нужен</span></td></tr>
+      <tr><td>Описание и ключевые слова</td><td class="c"><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span></td><td>ИИ пишет черновик по образцам, человек утверждает. Характеристики ИИ берёт из каталога, а не придумывает</td><td class="v"><span class="pill need">Нужен</span></td></tr>
+      <tr><td>Фото и инфографика</td><td class="c"><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></td><td>Один ИИ делает кадры, второй отбраковывает, программа сверяет каждое число на слайде с карточкой и записывает<span class="ours">проверяющий должен ловить не меньше 95 плохих кадров из 100, расходы ограничены лимитом на карточку, откат одной командой</span></td><td class="v"><span class="pill need">Нужен</span></td></tr>
+      <tr><td>Остатки на всех площадках</td><td class="c"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></td><td>Синхронизация по расписанию<span class="ours">пять площадок, заказы подтягиваются раз в 15 минут</span></td><td class="v"><span class="pill no">Не нужен</span></td></tr>
+      <tr><td>Цены с комиссией и СПП</td><td class="c"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> <small>→</small> <span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span></td><td>Программа считает, человек жмёт «Применить»<span class="ours client">около 400 товаров, три кабинета WB и Ozon, одна кнопка перед записью</span></td><td class="v"><span class="pill no">Не нужен</span></td></tr>
+      <tr><td>Сверка выплат площадки</td><td class="c"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> <small>→</small> <span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span></td><td>Программа сводит продажи и выплаты до единицы товара, расхождения разбирает человек<span class="ours">возвраты и корректировки приходят человеку отдельным списком</span></td><td class="v"><span class="pill no">Не нужен</span></td></tr>
+      <tr><td>Маржа по кабинетам</td><td class="c"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> <small>→</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span></td><td>Программа считает, ИИ объясняет «почему»</td><td class="v"><span class="pill maybe">По желанию</span></td></tr>
+      <tr><td>Реклама: ставки и сводка</td><td class="c"><span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span> <small>→</small> <span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span></td><td>Ставка по формуле от экономики товара, утренняя сводка от ИИ, меняет ставки человек</td><td class="v"><span class="pill maybe">По желанию</span></td></tr>
+      <tr><td>Отзывы и вопросы покупателей</td><td class="c"><span class="i a" role="img" aria-label="ИИ"><svg aria-hidden="true"><use href="#i-a"/></svg></span> <small>→</small> <span class="i h" role="img" aria-label="человек"><svg aria-hidden="true"><use href="#i-h"/></svg></span> <small>→</small> <span class="i p" role="img" aria-label="программа"><svg aria-hidden="true"><use href="#i-p"/></svg></span></td><td>ИИ сортирует и пишет черновик, человек утверждает, программа публикует. Жалоба на брак сразу идёт человеку</td><td class="v"><span class="pill need">Нужен</span></td></tr>
+      <tr><td>Отчёт, который никто не читает</td><td class="c"><span class="i x" role="img" aria-label="никто"><svg aria-hidden="true"><use href="#i-x"/></svg></span></td><td>Перестать делать</td><td class="v"><span class="pill cut">Убрать</span></td></tr>
+    </tbody>
+  </table>
+  <p class="sum">ИИ нужен там, где есть текст, фото или новый вопрос. Где есть формула, нужна программа.</p>
+</section>
+
+<section id="rules">
+  <h2>Три правила</h2>
+  <ol class="rules">
+    <li class="card"><b>Деньги, цены и остатки считает только программа.</b><span>ИИ может их прочитать и объяснить, но не посчитать.</span></li>
+    <li class="card"><b>То, что нельзя отменить без потерь, ИИ сам не делает.</b><span>Новая цена на площадке, ответ покупателю, оплата поставщику: кнопку жмёт человек или программа держит жёсткий лимит.</span></li>
+    <li class="card"><b>Редкое не автоматизируем.</b><span>Задачу, которая занимает 20 минут раз в месяц, дешевле делать руками.</span></li>
+  </ol>
+</section>
+
+<section id="check">
+  <h2>Проверьте свою задачу</h2>
+  <div class="row">
+  <div class="card check">
+    <ol>
+      <li><b>Этот шаг вообще нужен?</b> Нет: убрать.</li>
+      <li><b>Правило записывается таблицей?</b> Да: программа. Нужно понять смысл: ИИ.</li>
+      <li><b>Ошибку можно отменить без потерь?</b> Нет: кнопку жмёт человек.</li>
+    </ol>
+  </div>
+  <div class="cta">
+    <b>Разберём один ваш процесс за 30 минут бесплатно</b>
+    <a class="btn" href="https://webkoth.com">Записаться на webkoth.com</a>
+  </div>
+  </div>
+</section>
+
+<footer>
+  Страница построена на <a href="https://webkoth.github.io/ai-automation-standard/">AIAS</a>, открытом стандарте автоматизации задач. Подробнее для владельца: <a href="https://webkoth.github.io/ai-automation-standard/guide/gid-vladelca-v1.2.html">гид на 40 минут</a> и <a href="https://webkoth.github.io/ai-automation-standard/guide/lestnica-stadiy.html">лестница стадий</a>. Примеры из наших проектов и проектов клиентов обезличены.<br>
+  <span class="dot">· </span>Версия 2.0 · 17 октября 2026 · CC BY-NC-SA 4.0
+</footer>
+
+</div>
+</body>
+</html>

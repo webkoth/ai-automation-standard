@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Что значит внедрить ИИ в бизнес: чат, разработка, автоматизация и агент с программными инструментами. Простая теория, примеры и методология AIAS.">
+  <title>Что значит внедрить ИИ в бизнес · AIAS</title>
+  <style>
+    :root{--ink:#172b32;--muted:#53666c;--green:#126b60;--pale:#edf5f1;--line:#d5dfda;--paper:#fafbf7;--blue:#245d8b;--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,a,textarea{-webkit-tap-highlight-color:transparent}a{color:var(--green);text-underline-offset:4px}button,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:wait;opacity:.7}:focus-visible{outline:3px solid #d5a349;outline-offset:5px}::selection{background:#dcece3}.shell{width:min(1120px,calc(100% - 64px));margin:auto}.masthead{display:flex;justify-content:space-between;align-items:center;padding:25px 0;border-bottom:1px solid var(--line);gap:20px}.brand{font-size:21px;font-weight:800;letter-spacing:-.8px;text-decoration:none;color:var(--green)}.masthead span{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase}.masthead>a:last-child{font-size:14px;color:var(--muted)}.hero{padding:62px 0 38px;max-width:960px}.eyebrow{margin:0 0 15px;font-size:12px;font-weight:750;letter-spacing:1.7px;color:var(--green);text-transform:uppercase}h1{font-size:clamp(34px,5vw,64px);line-height:1.08;letter-spacing:-2.3px;max-width:930px;margin:0 0 23px;font-weight:750}.lead{font-size:20px;line-height:1.55;max-width:740px;margin:0 0 28px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.button{border:1px solid var(--green);border-radius:9px;padding:12px 19px;min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:650;text-decoration:none;line-height:1.4;transition:background .15s,color .15s}.primary{background:var(--green);color:white}.primary:hover{background:#0c554c}.secondary{background:transparent;color:var(--green)}.secondary:hover{background:var(--pale)}.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.helper{font-size:13px;color:var(--muted);margin:15px 0 0}.status{font-size:14px;color:var(--green);min-height:23px;margin:10px 0 0}.route{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin:0 0 42px;padding:0}.route li{position:relative}.route li:not(:last-child):after{content:'→';position:absolute;right:-15px;top:13px;color:var(--green)}.route a{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 8px;border-radius:9px;background:var(--pale);color:var(--green);font-size:14px;font-weight:650;text-decoration:none}.route a:hover{background:#dfece5}.route small{font-size:11px;opacity:.7}.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.stage{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:27px 29px}.stage-head{display:flex;align-items:center;gap:13px;margin-bottom:19px}.number{display:inline-flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:8px;background:var(--green);color:white;font-size:15px;font-weight:700;flex:none}h2{font-size:23px;line-height:1.3;letter-spacing:-.5px;margin:0}h3{font-size:18px;line-height:1.35;margin:0 0 8px}.stage p{margin:0 0 15px}.stage .result{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--green);font-size:14px}.result b{display:block;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:4px}.list{padding-left:19px;margin:13px 0 0}.list li+li{margin-top:4px}.choices{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14px}.choices li{display:grid;grid-template-columns:1fr 1.25fr;gap:15px}.choices span{color:var(--muted)}.choices b{font-weight:600}.choices i{font-style:normal;color:var(--green)}.choice-note{color:var(--muted);font-size:13px;margin-top:17px!important}.build{margin-top:24px;background:var(--pale)}.build-intro{max-width:820px;color:var(--muted)}.sdlc{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:0;margin:27px 0 0}.sdlc li{position:relative;background:white;border:1px solid var(--line);border-radius:11px;padding:17px 13px;display:flex;flex-direction:column;gap:9px}.sdlc li:not(:last-child):after{content:'→';position:absolute;right:-14px;top:49%;color:var(--green);font-size:17px}.sdlc strong{font-size:14px;line-height:1.3;color:var(--green)}.sdlc span{font-size:13px;line-height:1.45;flex:1}.sdlc code{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}.loop{display:flex;align-items:center;gap:13px;justify-content:center;margin:14px 0 0!important;color:var(--green);font-size:13px}.loop:before,.loop:after{content:'';height:12px;flex:1;border-bottom:1px solid #94b7ab}.loop:before{border-left:1px solid #94b7ab}.loop:after{border-right:1px solid #94b7ab}.build-note{font-size:13px;color:var(--muted);margin:20px 0 0!important}.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}.grid-three .stage{display:flex;flex-direction:column}.grid-three .result{margin-top:auto}.grid-three .stage>p:not(.result){padding-bottom:13px}.section-title{margin:49px 0 20px;font-size:12px;letter-spacing:1.5px;font-weight:750;text-transform:uppercase;color:var(--green)}.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.roles p{margin:0;color:var(--muted);font-size:15px}.example{background:#eaf0f7;border-radius:var(--radius);padding:26px 29px;margin-top:35px;color:var(--blue)}.example .eyebrow{color:var(--blue);margin-bottom:16px}.example-flow{list-style:none;display:flex;gap:22px;align-items:center;padding:0;margin:0}.example-flow li{flex:1;position:relative;font-size:15px;line-height:1.45}.example-flow li:not(:last-child):after{content:'→';position:absolute;right:-18px;top:11px}.example-flow b{display:block}.principle{border-left:3px solid var(--green);padding:1px 0 1px 19px;margin:29px 0 45px;max-width:880px;color:var(--muted);font-size:15px}.principle b{color:var(--ink)}.llm{background:#172f32;color:#eef5f2;border-radius:var(--radius);padding:32px;margin:0 0 35px}.llm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}.llm h2{font-size:27px;margin:0 0 12px}.llm p{max-width:690px;color:#b7cdca;margin:0}.llm .button{background:#e6f1e9;border-color:#e6f1e9;color:#123e36;flex:none}.llm .button:hover{background:white}.llm details{margin-top:24px;border-top:1px solid #3a5456;padding-top:18px}.llm summary{cursor:pointer;font-size:14px;font-weight:600;width:fit-content}.llm textarea{display:block;width:100%;height:360px;margin-top:18px;resize:vertical;border:1px solid #4b6666;border-radius:9px;padding:18px;background:#10272a;color:#e3eeeb;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.manual{margin-top:12px!important;font-size:13px}footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;padding:24px 0 35px;color:var(--muted);font-size:12px}footer p{margin:0}footer nav{display:flex;flex-wrap:wrap;gap:16px}.fallback-copy{position:fixed;top:0;left:-9999px}
+    @media(max-width:1000px){.sdlc{grid-template-columns:repeat(3,minmax(0,1fr))}.sdlc li:nth-child(3):after{display:none}.grid-three{gap:14px}.grid-three .stage{padding:23px 20px}.grid-three h2{font-size:20px}.route{gap:12px}.route a{font-size:12px}.route li:not(:last-child):after{right:-12px}.stage{padding:25px}.llm-top{flex-direction:column;gap:20px}}
+    @media(max-width:720px){html{scroll-behavior:auto}.shell{width:calc(100% - 36px)}.masthead{padding:20px 0}.masthead span{display:none}.hero{padding-top:38px;padding-bottom:22px}h1{letter-spacing:-1.2px}.lead{font-size:17px}.actions{align-items:stretch}.actions .button{flex:1 1 190px}.route{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:25px;gap:10px}.route li:after{display:none}.route a{padding:12px 5px;font-size:12px}.grid-two,.grid-three,.roles{grid-template-columns:1fr;gap:16px}.stage,.grid-three .stage{padding:22px}.build{margin-top:16px}.stage-head{gap:12px}h2,.grid-three h2{font-size:21px}.stage .result{margin-top:20px}.sdlc{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sdlc li:nth-child(3):after{display:block}.sdlc li:nth-child(2n):after{display:none}.sdlc li{padding:15px 12px}.sdlc li:not(:last-child):after{right:-12px}.loop{font-size:12px;text-align:center}.loop:before,.loop:after{min-width:12px}.choices{font-size:13px}.roles{gap:23px}.section-title{margin-top:35px}.example{padding:22px}.example-flow{flex-direction:column;align-items:stretch;gap:27px}.example-flow li:not(:last-child):after{content:'↓';top:auto;bottom:-25px;right:auto;left:0}.example-flow b{display:inline}.example-flow b:after{content:': '}.principle{margin:25px 0 30px}.llm{padding:24px 22px}.llm h2{font-size:23px}footer{flex-direction:column;gap:14px}footer nav{gap:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media print{body{font-size:11px;background:white}.shell{width:100%}.hero{padding:20px 0}.masthead,.actions,.helper,.status,.route,.llm,footer{display:none}h1{font-size:30px}.lead{font-size:14px}.stage{break-inside:avoid;padding:16px}.build{break-inside:avoid}.grid-three .stage{padding:15px}.roles,.example{break-inside:avoid}.section-title{margin-top:25px}.principle{margin-bottom:10px}}
+  </style>
+  <style>
+    .chapter{margin:0 0 46px;scroll-margin-top:25px}.chapter>h2,.method-title{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.8px;margin:0 0 20px}.prose{max-width:860px}.prose p{margin:0 0 17px}.prose .opening{font-size:21px;line-height:1.55}.toc{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 38px;padding:0 0 25px;border-bottom:1px solid var(--line);font-size:14px}.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:25px 0 20px}.where article{padding:24px;border:1px solid var(--line);background:white;border-radius:14px}.where .tag{display:block;color:var(--green);font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:750;margin-bottom:10px}.where h3{font-size:20px}.where p{font-size:15px;margin:13px 0 0;color:var(--muted)}.where .outcome{padding-top:13px;border-top:1px solid var(--line);color:var(--ink)}.note{background:var(--pale);padding:19px 23px;border-radius:12px;font-size:15px;max-width:960px}.architecture-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:25px 0}.architecture{border:1px solid var(--line);border-radius:14px;padding:25px;background:white;min-width:0}.architecture.agent{background:var(--pale)}.architecture h3{margin-bottom:9px}.architecture>p{font-size:14px;margin:0 0 19px;color:var(--muted)}.chain{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:18px}.chain li{flex:1;position:relative;font-size:13px;line-height:1.45;background:#f2f5f2;border-radius:7px;padding:12px 8px;display:flex;align-items:center;justify-content:center;text-align:center}.agent .chain li{background:white}.chain li:not(:last-child):after{content:'→';position:absolute;right:-15px;color:var(--green)}.architecture .return{margin:12px 0 0;font-size:12px;color:var(--green);text-align:center}.boundary{border-left:3px solid var(--green);padding-left:20px;margin:20px 0;max-width:860px}.case-list{border-top:1px solid var(--line);margin-top:24px}.case{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;border-bottom:1px solid var(--line);padding:24px 0}.case .tag{font-size:11px;letter-spacing:1px;color:var(--green);text-transform:uppercase;font-weight:700;display:block;margin-bottom:9px}.case h3{font-size:20px}.case p{margin:0 0 9px;color:var(--muted)}.case p:last-child{margin-bottom:0}.case strong{color:var(--ink)}.method-intro{margin-bottom:28px;max-width:860px}.method-intro p{color:var(--muted);margin:0}.source-note{font-size:13px;color:var(--muted);margin-top:20px}.theory-end{margin-bottom:50px;padding-bottom:35px;border-bottom:1px solid var(--line)}
+    @media(max-width:850px){.where{grid-template-columns:1fr}.where article{padding:23px}.case{grid-template-columns:180px minmax(0,1fr);gap:24px}.architecture-grid{grid-template-columns:1fr}}
+    @media(max-width:720px){.prose .opening{font-size:18px}.chapter{margin-bottom:34px}.chapter>h2,.method-title{font-size:25px}.case{grid-template-columns:1fr;gap:12px}.architecture{padding:21px}.chain{flex-wrap:wrap;gap:12px}.chain li{flex:1 1 90px}.chain li:after{display:none}.toc{gap:12px 20px}.note{padding:18px}.where{gap:14px}.source-note{font-size:12px}}
+    @media print{.toc{display:none}.where article,.architecture,.case{break-inside:avoid}.chapter>h2,.method-title{font-size:22px}.prose .opening{font-size:15px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <a class="brand" href="https://webkoth.github.io/ai-automation-standard/" aria-label="AIAS — сайт стандарта">AIAS <span>/ Методология автоматизации</span></a>
+    <a href="https://webkoth.com/standard">webkoth.com ↗</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Простое объяснение на примерах из нашей практики</p>
+      <h1 id="page-title">Что значит внедрить ИИ<br>в бизнес</h1>
+      <p class="lead">Сначала определяем, где ИИ участвует в работе. Затем решаем, что делает модель, что выполняет программа и что остаётся человеку.</p>
+      <div class="actions">
+        <a class="button primary" id="download-pdf" href="data:application/pdf;base64,{{PDF_BASE64}}" download="AIAS-metodologiya.pdf">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+          Скачать PDF · теория и схема
+        </a>
+        <button class="button secondary" type="button" data-copy-llm>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>
+          <span>Скопировать инструкцию для LLM</span>
+        </button>
+      </div>
+      <p class="helper">PDF на двух страницах: основные различия и маршрут работы. Инструкцию можно вставить в Claude, ChatGPT или другую языковую модель.</p>
+      <p class="status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <nav class="toc" aria-label="Разделы страницы"><a href="#meaning">Что считаем внедрением</a><a href="#automation">Где нужен ИИ</a><a href="#agent-tools">Агент и программа</a><a href="#project-examples">Примеры</a><a href="#method">Как работаем</a></nav>
+    <section class="chapter" id="meaning" aria-labelledby="meaning-title">
+      <h2 id="meaning-title">Внедрение — это изменение конкретной работы</h2>
+      <div class="prose">
+        <p class="opening">У сотрудника или команды появляется способ выполнять задачу лучше. Понятно, что подаётся на вход, какой результат нужен, кто его проверяет и кто отвечает, если что-то пошло не так.</p>
+        <p>Разговор с GPT может помочь написать письмо или разобраться в отчёте. Из одного разговора ещё не следует, что процесс компании изменился. Но если сотрудник регулярно готовит ответы по согласованным правилам и проверяет их перед отправкой, <strong>чат уже может быть частью внедрения</strong>. Агент и полная автономия для этого не обязательны.</p>
+        <p>Вайбкодинг — способ создавать приложение с помощью ИИ. Если получилось приложение, которым команда пользуется, это результат применения ИИ в разработке. Само приложение при этом может работать обычным кодом. Прототип, рабочий инструмент и устойчивый бизнес-процесс — разные степени готовности.</p>
+      </div>
+      <div class="where" aria-label="Три места применения ИИ">
+        <article><span class="tag">У сотрудника</span><h3>ИИ помогает делать работу</h3><p>Разобрать документ, подготовить ответ, найти нужную информацию.</p><p class="outcome">Человек ведёт работу и проверяет результат.</p></article>
+        <article><span class="tag">При создании системы</span><h3>ИИ помогает сделать инструмент</h3><p>Написать приложение, тесты, документацию и автоматические проверки.</p><p class="outcome">Готовому приложению модель может не понадобиться.</p></article>
+        <article><span class="tag">Внутри процесса</span><h3>ИИ участвует в каждом прогоне</h3><p>Извлечь поля из письма, распознать речь, подготовить текст или выбрать инструменты.</p><p class="outcome">Модель выполняет конкретную часть работы.</p></article>
+      </div>
+      <p class="note">Эти варианты могут сочетаться. Поэтому вопрос «У нас есть ИИ?» заменяем конкретным: <strong>какая работа изменилась, где в ней модель и стало ли лучше?</strong></p>
+    </section>
+    <section class="chapter" id="automation" aria-labelledby="automation-title">
+      <h2 id="automation-title">Автоматизация может работать без ИИ</h2>
+      <div class="prose">
+        <p>Программа может каждую ночь забирать продажи, рассчитывать выплату и готовить отчёт. Когда операция выполняется по фиксированным правилам, при одинаковых данных и версии правил мы ожидаем одинаковый результат. Это <strong>детерминированная операция</strong>.</p>
+        <p>ИИ мог помочь написать программу. Но при каждом расчёте ей не нужно заново спрашивать модель, как считать выплату. Автоматизация есть, а ИИ в выполнении этого расчёта может отсутствовать.</p>
+        <p>И обратный пример: распознавание речи остаётся ИИ, даже если модель работает локально и запускается обычным скриптом. <strong>Расписание описывает запуск; оно не объясняет, как получается результат.</strong></p>
+      </div>
+    </section>
+    <section class="chapter" id="agent-tools" aria-labelledby="agent-tools-title">
+      <h2 id="agent-tools-title">Агент может управлять обычными программами</h2>
+      <div class="prose"><p>Разделяем два вопроса: <strong>кто выбирает ход работы</strong> и <strong>кто исполняет конкретную операцию</strong>. Детерминированный инструмент вполне может находиться под управлением агента.</p></div>
+      <div class="architecture-grid">
+        <article class="architecture"><h3>Маршрут заранее задан кодом</h3><p>Ночная загрузка и расчёт. Последовательность известна.</p><ol class="chain" aria-label="Процесс по фиксированному маршруту"><li>Расписание</li><li>Загрузка</li><li>Расчёт</li><li>Отчёт</li></ol><p class="return">ИИ при выполнении может не участвовать.</p></article>
+        <article class="architecture agent"><h3>Инструменты выбирает агент</h3><p>Человек задаёт вопрос. Агент решает, какие данные и операции нужны.</p><ol class="chain" aria-label="Агентный процесс с программным инструментом"><li>Вопрос</li><li>Агент</li><li>Инструмент</li><li>Результат</li></ol><p class="return">↶ Агент читает результат и выбирает следующий вызов.</p></article>
+      </div>
+      <div class="prose">
+        <p>Во втором случае агент может запросить продажи за нужный период, вызвать готовый расчёт и объяснить результат. Формулу, проверку доступа и выполнение запроса задаёт код. <strong>ИИ участвует в управлении, хотя сами инструменты могут обходиться без модели.</strong></p>
+        <p>Правильная формула ещё не гарантирует правильный ответ: агент может выбрать неверный период или источник. Инструмент посчитает то, что ему передали, но это будет ответ не на тот вопрос. Поэтому проверяем и исполнение, и выбор агента.</p>
+        <div class="boundary"><h3>Что нельзя отдавать на усмотрение агента</h3><p>Обязательный порядок, формулы, лимиты, права и утверждение платежа. Агент может запустить готовую сверку, но не пропустить проверки или поменять правила расчёта. Эти ограничения должны выполняться программой.</p></div>
+        <p>Если весь маршрут заранее известен, обычно проще выполнить его кодом. Агент полезен, когда нужен выбор по ситуации. При этом он может запускать целый детерминированный процесс как одну разрешённую операцию. <strong>Управлять инструментами — не значит иметь право совершать любые действия.</strong></p>
+      </div>
+    </section>
+    <section class="chapter theory-end" id="project-examples" aria-labelledby="project-examples-title">
+      <h2 id="project-examples-title">Как это выглядит в наших проектах</h2>
+      <div class="case-list">
+        <article class="case"><div><span class="tag">ИИ при разработке</span><h3>Финансовое приложение</h3></div><div><p>Доменный специалист описывает логику и развивает систему с coding-агентом. Инженер проверяет изменения и выпуск.</p><p><strong>В работе:</strong> код ведёт заявки и маршрут согласования, человек утверждает платёж. Применение ИИ при создании приложения не означает, что деньги каждый раз считает модель.</p></div></article>
+        <article class="case"><div><span class="tag">Автоматизация по правилам</span><h3>Сверка выплат и прибыль</h3></div><div><p>В складском и финансовом учёте программа загружает отчёты площадок и считает по установленным правилам.</p><p><strong>В работе:</strong> сверка и расчёт — код. Для этой операции модель не нужна; помощь ИИ при написании программы — отдельное применение.</p></div></article>
+        <article class="case"><div><span class="tag">Агент + программные инструменты</span><h3>Коннектор маркетплейсов</h3></div><div><p>Продавец спрашивает: «Что заканчивается на складах?» Модель выбирает нужные запросы и объясняет полученные данные.</p><p><strong>В работе:</strong> коннектор проверяет доступ и выполняет запросы. Правила инструментов заданы кодом, а выбор инструментов делает модель.</p></div></article>
+        <article class="case"><div><span class="tag">Смешанный процесс</span><h3>Протокол созвона</h3></div><div><p>Одна модель распознаёт речь, LLM выделяет решения и задачи. Человек проверяет, правильно ли поняты договорённости.</p><p><strong>В работе:</strong> код сохраняет и передаёт результат; задачи уходят в трекер после утверждения. Один процесс сочетает модели, программу и человека.</p></div></article>
+      </div>
+      <p class="source-note">Примеры основаны на документации проектов финансового учёта, склада, коннектора маркетплейсов и рабочей практике подготовки протоколов. Клиентские данные и имена обезличены.</p>
+    </section>
+    <section class="method-intro" id="method" aria-labelledby="method-title"><h2 class="method-title" id="method-title">Как мы идём к работающему решению</h2><p>Начинаем с конкретной работы. Определяем, где достаточно программы, где полезна модель и что должен проверить человек. Затем собираем, проверяем, запускаем и измеряем результат.</p></section>
+    <nav aria-label="Этапы работы">
+      <ol class="route">
+        <li><a href="#understand"><small>01</small>Разбираем</a></li>
+        <li><a href="#choose"><small>02</small>Выбираем</a></li>
+        <li><a href="#build"><small>03</small>Собираем</a></li>
+        <li><a href="#verify"><small>04</small>Проверяем</a></li>
+        <li><a href="#launch"><small>05</small>Запускаем</a></li>
+        <li><a href="#improve"><small>06</small>Улучшаем</a></li>
+      </ol>
+    </nav>
+    <div class="grid-two">
+      <section class="stage" id="understand" aria-labelledby="understand-title">
+        <div class="stage-head"><span class="number" aria-hidden="true">1</span><h2 id="understand-title">Разбираем работу</h2></div>
+        <p>Показываете текущую работу или пилот. Вместе фиксируем, как процесс устроен сейчас и где теряется результат.</p>
+        <ul class="list"><li>Кто отвечает за результат.</li><li>Какие данные и правила нужны.</li><li>Что считается правильным выходом.</li><li>Сколько времени стоит работа и что бывает при ошибке.</li></ul>
+        <p class="result"><b>Что получаете</b>Паспорт процесса и замер «до».</p>
+      </section>
+      <section class="stage" id="choose" aria-labelledby="choose-title">
+        <div class="stage-head"><span class="number" aria-hidden="true">2</span><h2 id="choose-title">Выбираем исполнителя</h2></div>
+        <p>Убираем лишнее, проверяем данные и доступы. Выбираем исполнителя каждого шага и проверяем готовые решения.</p>
+        <ul class="choices" aria-label="Как выбираем исполнителя">
+          <li><span>Правило полное <i>→</i></span><b>Программа</b></li>
+          <li><span>Нужно понять текст <i>→</i></span><b>LLM-шаг + проверка кодом</b></li>
+          <li><span>Маршрут неизвестен <i>→</i></span><b>Агент в заданных границах</b></li>
+          <li><span>Нужна экспертиза <i>→</i></span><b>Человек с помощником</b></li>
+          <li><span>Шаг не нужен <i>→</i></span><b>Убираем</b></li>
+        </ul>
+        <p class="choice-note">Нет данных, эталона или допустимого доступа — сначала закрываем пробелы. Для всех вариантов проверяем риск, стоимость и права.</p>
+        <p class="result"><b>Что получаете</b>Карту шагов, первый приоритет и критерии успеха.</p>
+      </section>
+    </div>
+    <section class="stage build" id="build" aria-labelledby="build-title">
+      <div class="stage-head"><span class="number" aria-hidden="true">3</span><h2 id="build-title">Собираем приложение или сервис</h2></div>
+      <p class="build-intro">Если нужна разработка, идём по циклу <b>AI-native SDLC</b> из <a href="https://academy.claude.com/courses/ai-native-sdlc-playbook">Claude Academy</a>. Языковая модель помогает на всех стадиях; смысл, качество и выпуск проверяют люди.</p>
+      <ol class="sdlc" aria-label="Шесть стадий AI-native SDLC">
+        <li><strong>Постановка</strong><span>Что нужно и зачем</span><code>intent.md</code></li>
+        <li><strong>Проектирование</strong><span>Как должно работать</span><code>spec.md</code></li>
+        <li><strong>Сборка</strong><span>План, код и тесты</span><code>plan.md + код</code></li>
+        <li><strong>Проверки</strong><span>Качество и ошибки</span><code>тесты + оценки LLM</code></li>
+        <li><strong>Выпуск</strong><span>Ревью и разрешение</span><code>проверенная версия</code></li>
+        <li><strong>Поддержка</strong><span>Метрики и инциденты</span><code>новая задача</code></li>
+      </ol>
+      <p class="loop">↶ Результаты эксплуатации возвращаются в постановку</p>
+      <p class="build-note">Каждый этап оставляет проверяемый результат в истории проекта. При изменении модели или её настроек повторяем проверки. Обязательные ограничения обеспечиваются кодом и правами доступа.</p>
+      <p class="result"><b>Что получаете</b>Проверяемую версию и историю решений.</p>
+    </section>
+    <div class="grid-three">
+      <section class="stage" id="verify" aria-labelledby="verify-title">
+        <div class="stage-head"><span class="number" aria-hidden="true">4</span><h2 id="verify-title">Проверяем</h2></div>
+        <p>Обычные случаи, ошибки, доступы и сбои. Для LLM — примеры с известным ответом. Проверяем, кто и как разбирает исключения.</p>
+        <p class="result"><b>Что получаете</b>Результаты проверок и решение о готовности.</p>
+      </section>
+      <section class="stage" id="launch" aria-labelledby="launch-title">
+        <div class="stage-head"><span class="number" aria-hidden="true">5</span><h2 id="launch-title">Запускаем</h2></div>
+        <p>Ограниченный запуск на реальной работе. Владелец, журнал, оповещения, лимиты, остановка и восстановление.</p>
+        <p class="result"><b>Что получаете</b>Работающий процесс и инструкцию команде.</p>
+      </section>
+      <section class="stage" id="improve" aria-labelledby="improve-title">
+        <div class="stage-head"><span class="number" aria-hidden="true">6</span><h2 id="improve-title">Улучшаем</h2></div>
+        <p>Сравниваем время, качество и полную стоимость до/после. По фактам исправляем, расширяем или останавливаем решение.</p>
+        <p class="result"><b>Что получаете</b>Замер «после» и следующий приоритет.</p>
+      </section>
+    </div>
+    <section aria-labelledby="roles-title">
+      <h2 class="section-title" id="roles-title">Кто за что отвечает</h2>
+      <div class="roles">
+        <div><h3>Ваш специалист</h3><p>Правила бизнеса, примеры, проверка смысла и приёмка.</p></div>
+        <div><h3>Языковая модель (LLM)</h3><p>Черновики, извлечение и объяснение; помощь с кодом и тестами.</p></div>
+        <div><h3>Инженер</h3><p>Архитектура, интеграции, доступы, проверки, выпуск и восстановление.</p></div>
+      </div>
+    </section>
+    <section class="example" aria-labelledby="example-title">
+      <h2 class="eyebrow" id="example-title">Пример: счёт из письма</h2>
+      <ol class="example-flow"><li><b>Программа</b>получает письмо</li><li><b>LLM</b>извлекает поля</li><li><b>Код</b>проверяет реквизиты и дубли</li><li><b>Человек</b>утверждает платёж</li></ol>
+    </section>
+    <p class="principle"><b>LLM при создании системы и LLM внутри процесса — два отдельных решения.</b> Необратимое утверждает человек. Права и лимиты обеспечивает код. Эффект подтверждается замером.</p>
+    <section class="llm" id="llm" aria-labelledby="llm-title">
+      <div class="llm-top">
+        <div><h2 id="llm-title">Примените метод к своей задаче</h2><p>Скопируйте инструкцию в языковую модель и добавьте описание процесса. Она поможет разделить ИИ при создании и при работе системы, выбрать исполнителей шагов и пройти шесть этапов.</p></div>
+        <button class="button" type="button" data-copy-llm><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>Скопировать инструкцию</span></button>
+      </div>
+      <details id="instruction-details"><summary>Посмотреть полный текст инструкции</summary><textarea id="llm-instruction" aria-label="Полная инструкция для LLM" readonly spellcheck="false">{{LLM_INSTRUCTION}}</textarea><p class="manual">Можно выделить текст и скопировать вручную: Ctrl+C или ⌘C.</p></details>
+      <p class="status" id="copy-status-bottom" role="status" aria-live="polite" aria-atomic="true" style="color:#d0eadc"></p>
+      <noscript><p class="manual">Для кнопки копирования нужен JavaScript. Откройте полный текст выше и скопируйте его вручную. Скачивание PDF работает без JavaScript.</p></noscript>
+    </section>
+  </main>
+  <footer><p>AIAS · v1.1 · 16 октября 2026<br>Минас Саркисян · CC BY-NC-SA 4.0</p><nav aria-label="Основания методологии"><a href="https://github.com/webkoth/ai-automation-standard">Стандарт AIAS</a><a href="https://claude.com/blog/the-ai-native-sdlc-playbook">AI-native SDLC</a><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Исследование DORA</a></nav></footer>
+</div>
+<script>
+  (() => {
+    const buttons = [...document.querySelectorAll('[data-copy-llm]')];
+    const instruction = document.getElementById('llm-instruction');
+    const details = document.getElementById('instruction-details');
+    const statuses = [document.getElementById('copy-status'), document.getElementById('copy-status-bottom')];
+    const labels = buttons.map(button => button.querySelector('span').textContent);
+    let resetTimer;
+    const announce = message => statuses.forEach(status => { status.textContent = message; });
+    function legacyCopy(text) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.className = 'fallback-copy';
+      field.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(field);
+      try {
+        field.focus({preventScroll: true});
+        field.select();
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+      }
+    }
+    buttons.forEach(button => button.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      buttons.forEach(item => { item.disabled = true; });
+      let copied = false;
+      try {
+        if (window.isSecureContext && navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(instruction.value);
+            copied = true;
+          } catch { /* File URLs or browser permissions may require the fallback. */ }
+        }
+        if (!copied) copied = legacyCopy(instruction.value);
+      } catch { copied = false; }
+      buttons.forEach(item => { item.disabled = false; });
+      if (copied) {
+        button.focus({preventScroll: true});
+        announce('Инструкция скопирована. Вставьте её в LLM и добавьте описание своего процесса.');
+        buttons.forEach(item => { item.querySelector('span').textContent = 'Скопировано ✓'; });
+        resetTimer = setTimeout(() => buttons.forEach((item, index) => { item.querySelector('span').textContent = labels[index]; }), 3000);
+      } else {
+        buttons.forEach((item, index) => { item.querySelector('span').textContent = labels[index]; });
+        details.open = true;
+        instruction.focus({preventScroll: true});
+        instruction.select();
+        instruction.scrollIntoView({block: 'center'});
+        announce('Браузер ограничил копирование. Текст выделен: нажмите Ctrl+C или ⌘C.');
+      }
+    }));
+  })();
+</script>
+</body>
+</html>
