@@ -1,0 +1,223 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Как агент обновляет карточку товара",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Человек"
+        },
+        "cloud": {
+          "label": "ИИ"
+        },
+        "database": {
+          "label": "Программа"
+        },
+        "security": {
+          "label": "Остановка"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "Путь одного изменения"
+    },
+    {
+      "id": "exception",
+      "label": "Если проверка не пройдена",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "prepare",
+      "label": "Подготовка",
+      "fromCol": 0,
+      "toCol": 2
+    },
+    {
+      "id": "decision",
+      "label": "Решение человека",
+      "fromCol": 3,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "publish",
+      "label": "Публикация и подтверждение",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "task",
+    "draft",
+    "check",
+    "approve",
+    "publish",
+    "verify"
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "task"
+    ],
+    "allowedTerminals": [
+      "verify",
+      "stop"
+    ],
+    "requiredPaths": [
+      {
+        "from": "task",
+        "to": "verify"
+      },
+      {
+        "from": "check",
+        "to": "stop"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "task",
+      "lane": "main",
+      "col": 0,
+      "type": "frontend",
+      "label": "1. Задача",
+      "sublabel": "товар и границы",
+      "width": 130
+    },
+    {
+      "id": "draft",
+      "lane": "main",
+      "col": 1,
+      "type": "cloud",
+      "label": "2. Черновик",
+      "sublabel": "описание и фото",
+      "width": 130
+    },
+    {
+      "id": "check",
+      "lane": "main",
+      "col": 2,
+      "type": "database",
+      "label": "3. Проверка",
+      "sublabel": "программа сверяет правила",
+      "width": 150
+    },
+    {
+      "id": "approve",
+      "lane": "main",
+      "col": 3,
+      "type": "frontend",
+      "label": "4. Согласование",
+      "sublabel": "человек видит «было → стало»",
+      "width": 150
+    },
+    {
+      "id": "publish",
+      "lane": "main",
+      "col": 4,
+      "type": "database",
+      "label": "5. Публикация",
+      "sublabel": "только утверждённое",
+      "width": 130
+    },
+    {
+      "id": "verify",
+      "lane": "main",
+      "col": 5,
+      "type": "database",
+      "label": "6. Результат",
+      "sublabel": "магазин перечитан",
+      "width": 130
+    },
+    {
+      "id": "stop",
+      "lane": "exception",
+      "col": 2,
+      "type": "security",
+      "label": "Стоп: человек разбирается",
+      "sublabel": "ничего не публикуем",
+      "width": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "to": "draft",
+      "label": "границы",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "draft",
+      "to": "check",
+      "label": "черновик",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "approve",
+      "label": "ошибок нет",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "approve",
+      "to": "publish",
+      "label": "утверждено",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "publish",
+      "to": "verify",
+      "label": "перечитать",
+      "role": "main",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "stop",
+      "label": "есть ошибка",
+      "role": "error",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Человек управляет",
+      "items": [
+        "Задаёт товар, разрешённые поля и границы",
+        "Утверждает конкретное сравнение «было → стало»",
+        "Получает причину остановки вместо скрытой ошибки"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "ИИ готовит",
+      "items": [
+        "Предлагает новое описание и фотографии",
+        "Не утверждает результат собственной работы",
+        "Не получает права менять цену и другие запрещённые поля"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Программа проверяет",
+      "items": [
+        "Сверяет товар, поля и ограничения до публикации",
+        "Публикует только утверждённую версию",
+        "Перечитывает карточку и подтверждает фактический результат"
+      ]
+    }
+  ]
+}
